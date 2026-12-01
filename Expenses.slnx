@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/Expenses.Benchmarks/Expenses.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Expenses/Expenses.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Expenses.Tests/Expenses.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Starter.Analyzers/Starter.Analyzers.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,87 @@
+<Project>
+
+  <!--
+    Shared build settings for every project in this repository.
+    MSBuild imports this automatically for any .csproj beneath it, so language
+    level, nullability and the analyser gate are defined once here rather than
+    restated in each project file.
+  -->
+
+  <PropertyGroup Label="Language">
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Analysis">
+    <!-- Run the .NET analysers and enforce .editorconfig code style at build
+         time, not only in the IDE. -->
+    <EnableNETAnalyzers>true</EnableNETAnalyzers>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+
+    <!-- IDE0005 (unnecessary using) only runs on build when the documentation
+         file is generated. CS1591 is the "missing XML comment" warning that
+         switching it on otherwise produces for every public member. -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- Correctness problems fail the build. Style preferences do not — they
+         are listed under WarningsNotAsErrors below and are fixed by
+         `dotnet format`, which is the only thing that owns formatting. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <PropertyGroup Label="StyleIsAWarningNotAnError">
+    <!--
+      Every IDE diagnostic raised to `warning` in .editorconfig is repeated
+      here so that it surfaces in build output without blocking a build.
+      `dotnet format` fixes all of them. IDs are grouped to match the
+      .editorconfig sections that produce them.
+    -->
+    <WarningsNotAsErrors>
+      $(WarningsNotAsErrors);
+      IDE0003;IDE0009;
+      IDE0011;
+      IDE0019;IDE0020;IDE0038;
+      IDE0029;IDE0030;IDE0031;IDE0033;IDE0041;IDE0270;
+      IDE0040;IDE0049;
+      IDE0005;IDE0051;IDE0052;IDE0059;IDE0060;
+      IDE0065;
+      IDE1005;IDE1006
+    </WarningsNotAsErrors>
+  </PropertyGroup>
+
+  <!-- BEGIN:LEARNING-ALLOWANCES -->
+  <PropertyGroup Label="LearningRepoAllowances">
+    <!--
+      For exercise and scratch repositories, where half-written code is the
+      normal state rather than a defect. These two stay visible as warnings
+      instead of stopping the build:
+
+        CS0219  variable assigned but never used — you declare the data before
+                you write the code that consumes it.
+        CS7022  a file-scoped Main() is ignored because another file in the same
+                project uses top-level statements. Two entry points in one
+                project is worth knowing about, but it is not a build breaker.
+
+      `apply.ps1 -Strict` removes this group. Delete it by hand for the same
+      effect on a real project.
+    -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0219;CS7022</WarningsNotAsErrors>
+  </PropertyGroup>
+  <!-- END:LEARNING-ALLOWANCES -->
+
+  <ItemGroup Label="StarterAnalyzers" Condition="'$(MSBuildProjectName)' != 'Starter.Analyzers' and '$(MSBuildProjectName)' != 'Starter.Analyzers.Tests'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)tools/Starter.Analyzers/Starter.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <PropertyGroup Label="Build">
+    <Deterministic>true</Deterministic>
+    <ErrorOnDuplicatePublishOutputFiles>true</ErrorOnDuplicatePublishOutputFiles>
+    <AccelerateBuildsInVisualStudio>true</AccelerateBuildsInVisualStudio>
+  </PropertyGroup>
+
+</Project>
