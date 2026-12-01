@@ -1,0 +1,50 @@
+{
+  "version": "2.0.0",
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
+  "tasks": [
+    {
+      "label": "build",
+      "detail": "Build everything with analysers on.",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["build", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    },
+    {
+      "label": "format",
+      "detail": "Apply .editorconfig formatting and style fixes.",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["format"],
+      "problemMatcher": []
+    },
+    {
+      "label": "format:verify",
+      "detail": "Fail if anything is unformatted. Checks without writing.",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["format", "--verify-no-changes"],
+      "problemMatcher": []
+    },
+    {
+      "label": "test",
+      "detail": "Run every test project.",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["test"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "test", "isDefault": true }
+    },
+    {
+      "label": "clean",
+      "detail": "Remove build output.",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["clean"],
+      "problemMatcher": []
+    }
+  ]
+}

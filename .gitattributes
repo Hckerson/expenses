@@ -1,0 +1,51 @@
+# Normalise every text file to LF in the object database and check it out as LF
+# everywhere, including Windows. This overrides core.autocrlf, which ships as
+# `true` from the Git for Windows installer.
+
+* text=auto eol=lf
+
+# Windows tooling rewrites these with CRLF no matter what Git checks out.
+# Pinning them to CRLF stops the rewrite/normalise loop before it starts.
+
+*.sln       text eol=crlf
+*.slnx      text eol=crlf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+
+# .NET source and project files
+
+*.cs        text diff=csharp
+*.csx       text diff=csharp
+*.csproj    text
+*.props     text
+*.targets   text
+*.config    text
+*.json      text
+*.md        text
+*.ps1       text
+*.sh        text eol=lf
+
+# Binary. Declared before the assets exist, not after — `text=auto` detects
+# binary content reliably, but an explicit declaration costs one line and
+# removes the question.
+
+*.dll       binary
+*.exe       binary
+*.pdb       binary
+*.snk       binary
+*.nupkg     binary
+*.zip       binary
+*.png       binary
+*.jpg       binary
+*.jpeg      binary
+*.gif       binary
+*.ico       binary
+*.webp      binary
+*.woff      binary
+*.woff2     binary
+*.ttf       binary
+*.otf       binary
+
+# Generated — collapse in diffs and exclude from language statistics.
+
+*.Designer.cs   text linguist-generated=true
